@@ -1,0 +1,5 @@
+order_id,product,category,quantity,price,order_date
+1,Laptop,Electronics,1,800,2024-11-01
+2,Keyboard,Electronics,2,40,2024-11-02
+3,Shirt,Apparel,3,25,2024-11-03
+4,Book,Stationery,4,10,2024-11-04

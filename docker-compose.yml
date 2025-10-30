@@ -1,0 +1,39 @@
+version: '3'
+
+services:
+  postgres:
+    image: postgres
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-db-volume:/var/lib/postgresql/data
+
+  spark:
+    image: bitnami/spark
+    environment:
+      - SPARK_MODE=master
+    ports:
+      - "7077:7077"
+
+  airflow:
+    image: apache/airflow:2.5.1
+    environment:
+      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      _PIP_ADDITIONAL_REQUIREMENTS: apache-airflow-providers-apache-spark apache-airflow-providers-postgres
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - spark
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./spark_jobs:/opt/airflow/spark_jobs
+      - ./data:/opt/airflow/data
+      - ./sql:/opt/airflow/sql
+
+volumes:
+  postgres-db-volume:
